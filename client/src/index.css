@@ -77,3 +77,12 @@
 .preview-scroll::-webkit-scrollbar {
   display: none;
 }
+
+/* iOS Safari hace zoom al enfocar un campo con letra menor de 16 px. Sin tocar el viewport (el zoom del usuario sigue permitido) */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
