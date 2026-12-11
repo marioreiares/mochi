@@ -8,6 +8,7 @@ const { Resend } = require('resend');
 const db = require('../db/connection');
 const authMiddleware = require('../middleware/auth');
 const { normalizeSpaces, removeAllSpaces, scapeHtml } = require('../utils/sanitize');
+const { validateAppearance, validateSocials } = require('../utils/appearance');
 const { loginLimiter, registerLimiter, forgotPasswordLimiter, resetPasswordLimiter, apiLimiter } = require('../utils/rateLimiters');
 
 const PASSWORD_RESET_TTL_MS = 15 * 60 * 1000;
@@ -118,7 +119,7 @@ router.post('/login', loginLimiter, async (req, res) => {
 router.get('/me', apiLimiter, authMiddleware, async (req, res) => {
   try {
     const [userData] = await db.query(
-      'SELECT name, username, email, avatar, bio FROM users WHERE id = ?',
+      'SELECT name, username, email, avatar, bio, socials, appearance FROM users WHERE id = ?',
       [req.user.id]
     )
 
@@ -162,6 +163,37 @@ router.put('/profile', apiLimiter, authMiddleware, async (req, res) => {
     res.status(500).json({ message: error.message });
   }
 })
+
+// PUT /auth/appearance -- Guardar diseño y redes sociales (validados con allowlist)
+router.put('/appearance', apiLimiter, authMiddleware, async (req, res) => {
+  const { appearance, socials } = req.body;
+  const sets = [];
+  const values = [];
+
+  try {
+    if (appearance !== undefined) {
+      sets.push('appearance = ?');
+      values.push(JSON.stringify(validateAppearance(appearance)));
+    }
+    if (socials !== undefined) {
+      sets.push('socials = ?');
+      values.push(JSON.stringify(validateSocials(socials)));
+    }
+  } catch (error) {
+    return res.status(400).json({ message: error.message });
+  }
+
+  if (sets.length === 0) {
+    return res.status(400).json({ message: 'Nada que guardar.' });
+  }
+
+  try {
+    await db.query(`UPDATE users SET ${sets.join(', ')} WHERE id = ?`, [...values, req.user.id]);
+    res.json({ message: 'Diseño guardado' });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
 
 // POST /auth/delete-account -- Inicia la eliminación gradual de la cuenta
 router.post('/delete-account', apiLimiter, authMiddleware, async (req, res) => {
@@ -317,12 +349,13 @@ router.put('/delete-account', apiLimiter, authMiddleware, async (req, res) => {
 
     const deletedLinks = Number(job.deleted_links) + links.length;
     const deletedSeparators = Number(job.deleted_separators) + separators.length;
-    const remainingLinks = Number(job.total_links) - deletedLinks;
-    const remainingSeparators = Number(job.total_separators) - deletedSeparators;
-
-    if (remainingLinks < 0 || remainingSeparators < 0) {
-      throw new Error('El progreso de eliminación supera el total de datos.');
-    }
+    // Se cuenta lo que queda: borrar una colección elimina también sus links (cascade)
+    const [[{ remainingLinks }]] = await connection.query(
+      'SELECT COUNT(*) AS remainingLinks FROM links WHERE user_id = ?', [req.user.id]
+    );
+    const [[{ remainingSeparators }]] = await connection.query(
+      'SELECT COUNT(*) AS remainingSeparators FROM separators WHERE user_id = ?', [req.user.id]
+    );
 
     if (remainingLinks === 0 && remainingSeparators === 0) {
       await connection.query('DELETE FROM password_resets WHERE user_id = ?', [req.user.id]);

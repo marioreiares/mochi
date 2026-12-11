@@ -55,7 +55,7 @@ function RegisterContent() {
           ¿Ya tienes una cuenta?{" "}
           <Link
             to="/login"
-            className="font-semibold text-indigo-600 hover:underline"
+            className="font-semibold text-brand-800 hover:underline"
           >
             Inicia sesión
           </Link>
@@ -87,7 +87,7 @@ function RegisterContent() {
             onChange={(event) => setName(event.target.value)}
             placeholder="Tu nombre"
             required
-            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200"
           />
         </div>
 
@@ -99,8 +99,8 @@ function RegisterContent() {
             Elige tu nombre de usuario
           </label>
 
-          <div className="flex overflow-hidden rounded-xl border border-slate-200 transition focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100">
-            <span className="flex items-center bg-indigo-50 px-3 text-sm font-medium text-indigo-500">
+          <div className="flex overflow-hidden rounded-xl border border-slate-200 transition focus-within:border-brand-600 focus-within:ring-2 focus-within:ring-brand-200">
+            <span className="flex items-center bg-brand-50 px-3 text-sm font-medium text-brand-700">
               @
             </span>
 
@@ -136,7 +136,7 @@ function RegisterContent() {
             onChange={(event) => setEmail(event.target.value)}
             placeholder="tu@email.com"
             required
-            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200"
           />
         </div>
 
@@ -156,7 +156,7 @@ function RegisterContent() {
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Mínimo 8 caracteres"
               required
-              className="w-full rounded-xl border border-slate-200 py-3 pl-4 pr-12 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-slate-200 py-3 pl-4 pr-12 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200"
             />
             <button
               type="button"
@@ -176,25 +176,25 @@ function RegisterContent() {
               name="termsConsent"
               type="checkbox"
               required
-              className="mt-0.5 size-4 shrink-0 accent-indigo-600"
+              className="mt-0.5 size-4 shrink-0 accent-brand-600"
             />
             <label htmlFor="terms-consent" className="leading-5">
               Acepto los{" "}
-              <Link to="/legal#terms" className="font-medium text-indigo-600 hover:underline">
+              <Link to="/legal#terms" className="font-medium text-brand-800 hover:underline">
                 Términos de uso
               </Link>.
             </label>
           </div>
           <p className="pl-7">
             Consulta también el{" "}
-            <Link to="/legal#legal-notice" className="font-medium text-indigo-600 hover:underline">
+            <Link to="/legal#legal-notice" className="font-medium text-brand-800 hover:underline">
               Aviso legal
             </Link>, la{" "}
-            <Link to="/legal#privacy" className="font-medium text-indigo-600 hover:underline">
+            <Link to="/legal#privacy" className="font-medium text-brand-800 hover:underline">
               Política de privacidad
             </Link>{" "}
             y la{" "}
-            <Link to="/legal#cookies" className="font-medium text-indigo-600 hover:underline">
+            <Link to="/legal#cookies" className="font-medium text-brand-800 hover:underline">
               Política de cookies
             </Link>.
           </p>
@@ -203,7 +203,7 @@ function RegisterContent() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-100 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+          className="w-full rounded-xl bg-brand-500 py-3 text-sm font-semibold text-ink shadow-lg shadow-brand-500/20 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         >
           {loading ? "Creando tu perfil..." : "Crear mi perfil gratis"}
         </button>

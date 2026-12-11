@@ -28,6 +28,10 @@ export const createSeparator = (data) => api.post('/separators', data);
 export const updateSeparator = (id, data) => api.put(`/separators/${id}`, data);
 export const deleteSeparator = (id) => api.delete(`/separators/${id}`);
 export const reorderLinks = (items) => api.put('/links/reorder', { items });
+export const updateAppearance = (data) => api.put('/auth/appearance', data);
+export const fetchAmazonImage = (url) => api.get('/links/amazon-image', { params: { url } });
+export const resolveAmazonLink = (url) => api.get('/links/resolve', { params: { url } });
+export const getStats = (days) => api.get(`/links/stats?days=${days}`);
 export const clickLink = (id) => api.post(`/links/${id}/click`);
 
 // Perfil público

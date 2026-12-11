@@ -3,6 +3,55 @@ import { Link, useNavigate } from "react-router-dom";
 import { getMe } from "../services/api";
 import { useAuth } from "../context/useAuth";
 import PageTitle from "../components/PageTitle";
+import MochiLogo from "../components/MochiLogo";
+import MochiMark from "../components/MochiMark";
+
+const faqs = [
+  [
+    "¿Cómo comparto mi perfil?",
+    "Tu perfil público está disponible en una URL como mochiapp.es/nombre-de-usuario. Pulsa «Ver mi perfil» en el editor, o el botón de compartir de tu página, y copia esa dirección donde quieras.",
+  ],
+  [
+    "¿Puedo cambiar mi nombre de usuario?",
+    "Sí. Ve a Ajustes de cuenta desde el menú de tu foto. Al cambiarlo también cambiará la URL de tu perfil público.",
+  ],
+  [
+    "¿Cómo cambio mi foto, mi nombre o mi biografía?",
+    "En el editor, abre la sección Encabezado. Ahí también eliges el diseño de la cabecera (clásico, hero, banner o forma). Si no tienes foto, Mochi muestra la primera letra de tu nombre.",
+  ],
+  [
+    "¿Qué es una colección?",
+    "Es una carpeta de enlaces con su propio título, por ejemplo «Mi tienda» o «Mis vídeos». En Contenido pulsa «Agrega una colección» y elige cómo se muestra: lista, cuadrícula, carrusel o vitrina.",
+  ],
+  [
+    "¿Cómo muevo un enlace a otra colección o lo saco de ella?",
+    "Arrástralo desde el icono de puntos hasta la colección que quieras, o suéltalo en la zona punteada de abajo para dejarlo fuera. También puedes usar el menú ⋮ del enlace: «Mover a…» o «Sacar de la colección».",
+  ],
+  [
+    "¿Cómo pongo una imagen a un enlace?",
+    "Al crearlo o editarlo, sube una imagen en el campo «Imagen». Si pegas un enlace de Amazon, Mochi busca solo la foto del producto. Los enlaces a redes sociales muestran su logo si no tienen imagen.",
+  ],
+  [
+    "¿Cómo añado mis redes sociales?",
+    "En Encabezado, baja hasta «Redes sociales», elige la red y pega tu enlace. Se muestra con su logo oficial, y puedes sustituirlo por una imagen tuya.",
+  ],
+  [
+    "¿Cómo cambio los colores, el fondo o la letra de mi página?",
+    "En la sección Diseño puedes editar el fondo (color, degradado o imagen), los botones, la tipografía y los colores del texto. La vista previa de la derecha se actualiza al momento.",
+  ],
+  [
+    "¿Tengo que guardar los cambios?",
+    "No. Todo se guarda solo mientras editas. Arriba del editor verás «Guardando…» y después «Guardado».",
+  ],
+  [
+    "¿Dónde veo cuántos clics tienen mis enlaces?",
+    "En la sección Estadísticas: clics de los últimos 7 o 30 días, comparados con el periodo anterior, y los enlaces más clicados. Solo cuenta los clics desde que se activó esta función.",
+  ],
+  [
+    "¿Cómo elimino mi cuenta?",
+    "Desde Ajustes de cuenta, en la última sección de la página. Se borrarán tu perfil y tus enlaces.",
+  ],
+];
 
 export default function Help() {
   return (
@@ -59,9 +108,9 @@ function HelpContent() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <Link
             to="/"
-            className="rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"
+            className="rounded-lg outline-none focus:ring-2 focus:ring-brand-1000"
           >
-            <p className="text-xl font-bold text-indigo-600">mochi 🍡</p>
+            <p className="text-xl text-brand-800"><MochiLogo /></p>
 
             <p className="text-sm text-slate-500">
               Gestiona los enlaces de tu perfil
@@ -80,7 +129,7 @@ function HelpContent() {
                   className="h-10 w-10 rounded-full"
                 />
               ) : (
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-xl text-white">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-xl text-ink">
                   {user?.username?.charAt(0).toUpperCase()}
                 </div>
               )}
@@ -111,7 +160,7 @@ function HelpContent() {
                       className="h-10 w-10 rounded-full"
                     />
                   ) : (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-xl text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-xl text-ink">
                       {user?.username?.charAt(0).toUpperCase()}
                     </div>
                   )}
@@ -236,12 +285,12 @@ function HelpContent() {
             <input
               type="search"
               placeholder="Busca una pregunta o tema"
-              className="min-w-0 flex-1 rounded-xl px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-indigo-500"
+              className="min-w-0 flex-1 rounded-xl px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-brand-1000"
             />
 
             <button
               type="submit"
-              className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-indigo-700"
+              className="rounded-xl bg-brand-500 px-4 py-2 text-sm font-medium text-ink transition hover:bg-brand-600"
             >
               Buscar
             </button>
@@ -260,7 +309,7 @@ function HelpContent() {
               type="button"
               className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xl">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-xl">
                 🔗
               </span>
 
@@ -277,7 +326,7 @@ function HelpContent() {
               type="button"
               className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xl">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-xl">
                 👤
               </span>
 
@@ -294,7 +343,7 @@ function HelpContent() {
               type="button"
               className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-md"
             >
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-xl">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-xl">
                 📊
               </span>
 
@@ -309,7 +358,7 @@ function HelpContent() {
           </div>
         </section>
 
-        <section className="mt-14 grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <section className="mt-14 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div>
             <h2 className="text-xl font-bold text-slate-900">
               Preguntas rápidas
@@ -320,76 +369,39 @@ function HelpContent() {
             </p>
 
             <div className="mt-5 space-y-3">
-              <details className="group rounded-xl border border-slate-200 bg-white shadow-sm">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-4 text-sm font-medium text-slate-700">
-                  ¿Cómo comparto mi perfil?
-                  <span className="text-lg text-slate-400 transition group-open:rotate-90">
-                    ›
-                  </span>
-                </summary>
-
-                <p className="border-t border-slate-100 px-4 py-4 text-sm leading-6 text-slate-500">
-                  Tu perfil público está disponible en una URL como{" "}
-                  <span className="font-medium text-indigo-600">
-                    mochiapp.es/nombre-de-usuario
-                  </span>
-                  . Copia esa dirección y compártela donde quieras.
-                </p>
-              </details>
-
-              <details className="group rounded-xl border border-slate-200 bg-white shadow-sm">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-4 text-sm font-medium text-slate-700">
-                  ¿Puedo cambiar mi nombre de usuario?
-                  <span className="text-lg text-slate-400 transition group-open:rotate-90">
-                    ›
-                  </span>
-                </summary>
-
-                <p className="border-t border-slate-100 px-4 py-4 text-sm leading-6 text-slate-500">
-                  Sí. Ve a{" "}
-                  <span className="font-medium text-slate-700">
-                    Ajustes de cuenta
-                  </span>{" "}
-                  desde el menú de tu avatar. Recuerda que al cambiarlo también
-                  cambiará la URL de tu perfil público.
-                </p>
-              </details>
-
-              <details className="group rounded-xl border border-slate-200 bg-white shadow-sm">
-                <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-4 text-sm font-medium text-slate-700">
-                  ¿Por qué no se ve mi avatar?
-                  <span className="text-lg text-slate-400 transition group-open:rotate-90">
-                    ›
-                  </span>
-                </summary>
-
-                <p className="border-t border-slate-100 px-4 py-4 text-sm leading-6 text-slate-500">
-                  Si todavía no has añadido una imagen, Mochi mostrará la
-                  primera letra de tu nombre de usuario como avatar. Puedes subir o
-                  cambiar tu foto desde los ajustes de tu cuenta.
-                </p>
-              </details>
+              {faqs.map(([question, answer]) => (
+                <details key={question} className="group rounded-xl border border-slate-200 bg-white shadow-sm">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 text-sm font-medium text-slate-700">
+                    {question}
+                    <span className="text-lg text-slate-400 transition group-open:rotate-90">›</span>
+                  </summary>
+                  <p className="border-t border-slate-100 px-4 py-4 text-sm leading-6 text-slate-500">{answer}</p>
+                </details>
+              ))}
             </div>
           </div>
 
-          <aside className="rounded-2xl bg-indigo-600 p-6 text-white">
-            <p className="text-3xl">🍡</p>
+          <aside className="rounded-2xl bg-brand-500 p-6 text-ink lg:sticky lg:top-6">
+            <MochiMark size={40} />
 
             <h2 className="mt-4 text-xl font-bold">
               ¿No encuentras la respuesta?
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-indigo-100">
+            <p className="mt-2 text-sm leading-6 text-ink/75">
               Envía tu duda y te ayudaremos a seguir construyendo tu perfil.
             </p>
 
-            <button
-              type="button"
-              disabled
-              className="mt-5 rounded-xl bg-white px-4 py-2.5 text-sm font-medium text-indigo-700 transition hover:bg-indigo-50"
+            <a
+              href="mailto:mochiapp@outlook.es?subject=Soporte%20Mochi"
+              className="mt-5 inline-block rounded-xl bg-white px-4 py-2.5 text-sm font-medium text-brand-800 transition hover:bg-brand-50"
             >
               Contactar con soporte
-            </button>
+            </a>
+
+            <p className="mt-3 text-xs text-ink/70">
+              ¿No se abre tu aplicación de correo? Escribe a mochiapp@outlook.es
+            </p>
           </aside>
         </section>
       </div>

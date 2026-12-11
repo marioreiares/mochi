@@ -3,6 +3,9 @@ const express = require('express');
 const router = express.Router();
 const db = require('../db/connection');
 const authMiddleware = require('../middleware/auth');
+const { nextPosition } = require('../utils/items');
+
+const LAYOUTS = ['list', 'grid', 'carousel', 'showcase'];
 
 // POST /separators -- Crear separador nuevo
 router.post('/', authMiddleware, async (req, res) => {
@@ -13,25 +16,19 @@ router.post('/', authMiddleware, async (req, res) => {
     return res.status(400).json({ message: 'El nombre del separador es obligatorio y debe tener menos de 81 caracteres.' });
   }
 
+  const layout = req.body.layout ?? 'list';
+  if (!LAYOUTS.includes(layout)) {
+    return res.status(400).json({ message: 'La vista de la colección no es válida.' });
+  }
+
   try {
-    const [linksPosition] = await db.query(
-      'SELECT MAX(position) AS maxPos FROM links WHERE user_id = ?',
-      [req.user.id]
-    );
-    const [separatorsPosition] = await db.query(
-      'SELECT MAX(position) AS maxPos FROM separators WHERE user_id = ?',
-      [req.user.id]
-    );
-    const position = Math.max(
-      linksPosition[0].maxPos ?? -1,
-      separatorsPosition[0].maxPos ?? -1
-    ) + 1;
+    const position = await nextPosition(req.user.id);
     const [result] = await db.query(
-      'INSERT INTO separators (user_id, name, position) VALUES (?, ?, ?)',
-      [req.user.id, cleanName, position]
+      'INSERT INTO separators (user_id, name, layout, position) VALUES (?, ?, ?, ?)',
+      [req.user.id, cleanName, layout, position]
     );
 
-    res.status(201).json({ id: result.insertId, type: 'separator', name: cleanName, position });
+    res.status(201).json({ id: result.insertId, type: 'collection', name: cleanName, layout, position, links: [] });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -46,17 +43,22 @@ router.put('/:id', authMiddleware, async (req, res) => {
     return res.status(400).json({ message: 'El nombre del separador es obligatorio y debe tener menos de 81 caracteres.' });
   }
 
+  const layout = req.body.layout ?? null;
+  if (layout !== null && !LAYOUTS.includes(layout)) {
+    return res.status(400).json({ message: 'La vista de la colección no es válida.' });
+  }
+
   try {
     const [result] = await db.query(
-      'UPDATE separators SET name = ? WHERE id = ? AND user_id = ?',
-      [cleanName, req.params.id, req.user.id]
+      'UPDATE separators SET name = ?, layout = COALESCE(?, layout) WHERE id = ? AND user_id = ?',
+      [cleanName, layout, req.params.id, req.user.id]
     );
 
     if (result.affectedRows === 0) {
       return res.status(404).json({ message: 'Separador no encontrado' });
     }
 
-    res.status(200).json({ id: Number(req.params.id), type: 'separator', name: cleanName });
+    res.status(200).json({ id: Number(req.params.id), type: 'collection', name: cleanName, layout });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

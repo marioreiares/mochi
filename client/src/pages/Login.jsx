@@ -65,7 +65,7 @@ function LoginContent() {
             ¿Has olvidado tu contraseña?{" "}
             <Link
               to="/forgot-password"
-              className="font-semibold text-indigo-600 hover:underline"
+              className="font-semibold text-brand-800 hover:underline"
             >
               Recupera el acceso
             </Link>
@@ -74,7 +74,7 @@ function LoginContent() {
             ¿Aún no tienes cuenta?{" "}
             <Link
               to="/register"
-              className="font-semibold text-indigo-600 hover:underline"
+              className="font-semibold text-brand-800 hover:underline"
             >
               Crea tu perfil gratis
             </Link>
@@ -107,7 +107,7 @@ function LoginContent() {
             onChange={(event) => setEmail(event.target.value)}
             placeholder="tu@email.com"
             required
-            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200"
           />
         </div>
 
@@ -127,7 +127,7 @@ function LoginContent() {
               onChange={(event) => setPassword(event.target.value)}
               placeholder="••••••••"
               required
-              className="w-full rounded-xl border border-slate-200 py-3 pl-4 pr-12 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-slate-200 py-3 pl-4 pr-12 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200"
             />
             <button
               type="button"
@@ -143,7 +143,7 @@ function LoginContent() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-100 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+          className="w-full rounded-xl bg-brand-500 py-3 text-sm font-semibold text-ink shadow-lg shadow-brand-500/20 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
         >
           {loading ? "Iniciando sesión..." : "Entrar en Mochi"}
         </button>
