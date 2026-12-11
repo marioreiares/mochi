@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2 MB
 
-export default function AvatarUploader({ onUpload }) {
+export default function AvatarUploader({ onUpload, label = "Foto de perfil", id = "avatar-file" }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [selectedFileName, setSelectedFileName] = useState("");
@@ -65,14 +65,14 @@ export default function AvatarUploader({ onUpload }) {
     return (
       <div>
         <label
-          htmlFor="avatar-file"
-          className="mb-2 block text-sm font-medium text-slate-700"
+          htmlFor={id}
+          className="mb-1.5 block text-sm font-medium text-slate-700"
         >
-          Foto de perfil
+          {label}
         </label>
 
         <input
-          id="avatar-file"
+          id={id}
           type="file"
           accept="image/jpeg,image/png,image/webp"
           onChange={handleFileChange}
@@ -80,16 +80,16 @@ export default function AvatarUploader({ onUpload }) {
           className="sr-only"
         />
         <label
-          htmlFor="avatar-file"
-          className={`flex w-full items-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-600 ${
+          htmlFor={id}
+          className={`flex w-full items-center rounded-xl border border-slate-200 bg-white px-2 py-1.5 text-xs text-slate-600 ${
             uploading ? "cursor-not-allowed opacity-50" : "cursor-pointer"
           }`}
         >
-          <span className="mr-4 rounded-lg bg-indigo-50 px-3 py-1.5 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100">
-            Seleccionar imagen
+          <span className="mr-2.5 shrink-0 whitespace-nowrap rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-800 transition hover:bg-brand-100">
+            Elegir imagen
           </span>
           <span className="min-w-0 truncate text-slate-500">
-            {selectedFileName || "Ninguna imagen seleccionada"}
+            {selectedFileName || "Sin imagen"}
           </span>
         </label>
 
@@ -98,7 +98,7 @@ export default function AvatarUploader({ onUpload }) {
         </p>
 
         {uploading && (
-          <p className="mt-2 text-sm text-indigo-600">Subiendo imagen...</p>
+          <p className="mt-2 text-sm text-brand-800">Subiendo imagen...</p>
         )}
 
         {error && <p className="mt-2 text-sm text-red-600">{error}</p>}

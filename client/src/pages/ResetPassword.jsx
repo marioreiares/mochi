@@ -60,7 +60,7 @@ function ResetPasswordContent() {
           ¿Recuerdas tu contraseña?{" "}
           <Link
             to="/login"
-            className="font-semibold text-indigo-600 hover:underline"
+            className="font-semibold text-brand-800 hover:underline"
           >
             Volver a iniciar sesión
           </Link>
@@ -78,7 +78,7 @@ function ResetPasswordContent() {
       ) : submitted ? (
         <div
           role="status"
-          className="rounded-xl bg-indigo-50 px-4 py-4 text-sm leading-6 text-indigo-700"
+          className="rounded-xl bg-brand-50 px-4 py-4 text-sm leading-6 text-brand-800"
         >
           Tu contraseña se ha actualizado correctamente. Ya puedes iniciar
           sesión con ella.
@@ -111,7 +111,7 @@ function ResetPasswordContent() {
               autoComplete="new-password"
               minLength={8}
               required
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200"
             />
           </div>
 
@@ -132,14 +132,14 @@ function ResetPasswordContent() {
               autoComplete="new-password"
               minLength={8}
               required
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition focus:border-brand-600 focus:ring-2 focus:ring-brand-200"
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-100 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="w-full rounded-xl bg-brand-500 py-3 text-sm font-semibold text-ink shadow-lg shadow-brand-500/20 transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? "Actualizando..." : "Cambiar contraseña"}
           </button>

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import ProfilePreview from "./ProfilePreview";
 import { demoProfile } from "../constants/demoProfile";
+import MochiLogo from "./MochiLogo";
 
 export default function AuthLayout({ title, description, children, footer }) {
   return (
@@ -9,14 +10,14 @@ export default function AuthLayout({ title, description, children, footer }) {
         <section className="flex min-h-screen flex-col px-5 py-6 sm:px-10 lg:px-16">
           <Link
             to="/"
-            className="w-fit rounded-lg text-2xl font-bold text-indigo-600 outline-none focus:ring-2 focus:ring-indigo-500"
+            className="w-fit rounded-lg text-2xl font-bold text-brand-800 outline-none focus:ring-2 focus:ring-brand-1000"
           >
-            mochi 🍡
+            <MochiLogo />
           </Link>
 
           <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-12">
             <div>
-              <p className="text-sm font-semibold text-indigo-600">
+              <p className="text-sm font-semibold text-brand-800">
                 TU ESPACIO EN INTERNET
               </p>
 
@@ -37,36 +38,24 @@ export default function AuthLayout({ title, description, children, footer }) {
           <p className="text-xs text-slate-400">© {new Date().getFullYear()}</p>
         </section>
 
-        <aside className="relative hidden overflow-hidden bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 lg:block">
-          <div className="absolute -left-20 top-20 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
-          <div className="absolute -bottom-24 -right-20 h-96 w-96 rounded-full bg-indigo-300/30 blur-3xl" />
+        <aside className="relative hidden overflow-hidden bg-ink lg:block">
+          <div className="absolute -right-24 -top-24 h-[28rem] w-[28rem] rounded-full bg-brand-gradient opacity-90 blur-[2px]" />
+          <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-orchid/40 blur-3xl" />
 
-          <div className="relative flex h-full items-center justify-center p-12">
-            <div className="relative w-full max-w-sm">
-              <div className="absolute z-10 -left-25 top-16 rounded-2xl bg-white p-4 shadow-xl">
-                <p className="text-xs font-medium text-slate-500">
-                  Tu URL personal
-                </p>
-
-                <p className="mt-1 text-sm font-bold text-indigo-600">
-                  mochiapp.es/{demoProfile.username}
-                </p>
+          <div className="relative flex h-full items-center justify-center p-10">
+            <div className="relative w-full max-w-[340px]">
+              <div className="absolute -left-16 top-24 z-10 animate-float-slow rounded-2xl bg-white px-4 py-3 shadow-2xl shadow-ink/30 motion-reduce:animate-none">
+                <p className="text-xs font-medium text-ink/55">Tu enlace personal</p>
+                <p className="mt-0.5 text-sm font-bold text-ink">mochiapp.es/{demoProfile.username}</p>
               </div>
 
-              <div className="rounded-[2.5rem] border-[9px] border-slate-900 bg-slate-900 p-2 shadow-2xl">
-                <div className="absolute left-1/2 top-0 z-10 h-5 w-28 -translate-x-1/2 rounded-b-2xl bg-slate-900" />
-
-                <ProfilePreview profile={demoProfile} links={demoProfile.links} />
+              <div className="animate-float motion-reduce:animate-none">
+                <ProfilePreview profile={demoProfile} links={demoProfile.links} className="w-[340px]" />
               </div>
 
-              <div className="absolute -bottom-7 -right-10 rounded-2xl bg-white p-4 shadow-xl">
-                <p className="text-xs font-medium text-slate-500">
-                  Comparte todo desde
-                </p>
-
-                <p className="mt-1 text-2xl font-bold text-indigo-600">
-                  1 perfil
-                </p>
+              <div className="absolute -bottom-4 -right-14 z-10 animate-float-slow rounded-2xl bg-white px-4 py-3 shadow-2xl shadow-ink/30 [animation-delay:-6s] motion-reduce:animate-none">
+                <p className="text-xs font-medium text-ink/55">Clics esta semana</p>
+                <p className="font-display text-2xl font-extrabold text-ink">2.839</p>
               </div>
             </div>
           </div>

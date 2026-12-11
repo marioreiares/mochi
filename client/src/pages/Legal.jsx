@@ -46,14 +46,14 @@ export default function Legal() {
       <PageTitle title="Políticas legales" />
       <main className="min-h-screen bg-slate-50 px-4 py-12 sm:px-6 sm:py-16">
         <div className="mx-auto max-w-4xl">
-          <div className="rounded-3xl bg-linear-to-br from-indigo-600 to-violet-600 p-8 text-white shadow-xl shadow-indigo-200 sm:p-12">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-indigo-100">
+          <div className="rounded-3xl bg-linear-to-br from-brand-600 to-mint p-8 text-ink shadow-xl shadow-brand-500/30 sm:p-12">
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink/75">
               Mochi
             </p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
               Políticas legales
             </h1>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-indigo-100">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-ink/75">
               Información clara sobre cómo utilizamos y protegemos tu información y
               cómo se aplica el servicio de Mochi.
             </p>
