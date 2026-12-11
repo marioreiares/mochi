@@ -119,8 +119,8 @@ export default function Profile() {
   return (
     <>
       <PageTitle title={profileTitle} />
-      <main className="min-h-screen" style={outer}>
-        <div className="mx-auto min-h-screen w-full md:max-w-[480px]">
+      <main className="min-h-dvh" style={outer}>
+        <div className="mx-auto flex min-h-dvh w-full flex-col md:max-w-[480px]">
           <ProfileView
             profile={user}
             items={links}

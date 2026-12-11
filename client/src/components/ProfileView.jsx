@@ -69,7 +69,7 @@ function Collection({ collection, onLinkClick }) {
       {layout === "grid" && <div className="grid grid-cols-2 gap-2 @md:gap-2.5">{links.map((l) => render(l, "card"))}</div>}
 
       {layout === "carousel" && (
-        <div className="preview-scroll -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 @md:-mx-5 @md:gap-2.5 @md:px-5">
+        <div className="preview-scroll -mx-4 flex snap-x snap-mandatory gap-2 overflow-x-auto px-4 @md:mx-0 @md:gap-2.5 @md:px-0 @md:[mask-image:linear-gradient(to_right,transparent,#000_14px,#000_calc(100%-14px),transparent)]">
           {links.map((l) => (
             <div key={l.id ?? l.title} className="w-[44%] shrink-0 snap-start">
               {render(l, "card")}
@@ -169,7 +169,7 @@ export default function ProfileView({ profile, items = [], onLinkClick, emptyTex
 
   return (
     <div
-      className="@container relative flex min-h-full w-full flex-col px-4 pb-5 pt-6 @md:px-5 @md:pb-6 @md:pt-8"
+      className="@container relative flex min-h-full w-full grow flex-col px-4 pb-5 pt-6 @md:px-5 @md:pb-6 @md:pt-8"
       style={{ ...style, background: style["--p-bg"], color: "var(--p-text)", paddingTop: flush ? 0 : topInset, paddingBottom: bottomInset }}
     >
       <Link to="/dashboard" aria-label="Ir a mi panel de Mochi" style={{ top: edge }} className={`${round} left-4`}>
