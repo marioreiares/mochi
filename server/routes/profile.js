@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const router = express.Router();
 const db = require('../db/connection');
-const authMiddleware = require('../middleware/auth');
+const { loadItems } = require('../utils/items');
 
 const RESERVED = ['health', 'auth', 'links', 'dashboard', 'login', 'register', 'account', 'help', 'settings', 'api', 'admin'];
 
@@ -19,7 +19,7 @@ router.get('/u/:username', async (req, res) => {
 
   try {
     const [users] = await db.query(
-      'SELECT id, name, username, bio, avatar FROM users WHERE username = ?',
+      'SELECT id, name, username, bio, avatar, socials, appearance FROM users WHERE username = ?',
       [username]
     );
 
@@ -32,16 +32,7 @@ router.get('/u/:username', async (req, res) => {
 
     const user = users[0];
 
-    const [links] = await db.query(
-      "SELECT *, 'link' AS type FROM links WHERE user_id = ? ORDER BY position ASC",
-      [user.id]
-    );
-    const [separators] = await db.query(
-      "SELECT id, name, position, created_at, 'separator' AS type FROM separators WHERE user_id = ? ORDER BY position ASC",
-      [user.id]
-    );
-    const items = [...links, ...separators]
-      .sort((first, second) => first.position - second.position);
+    const items = await loadItems(user.id);
 
     res.json({ user, links: items });
   } catch (error) {

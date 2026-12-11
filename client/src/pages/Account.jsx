@@ -10,9 +10,9 @@ import {
   processAccountDeletion,
 } from "../services/api";
 import { useAuth } from "../context/useAuth";
-import AvatarUploader from "../components/AvatarUploader";
 import PageTitle from "../components/PageTitle";
 import { Eye, EyeOff, Trash2 } from "lucide-react";
+import MochiLogo from "../components/MochiLogo";
 
 export default function Account() {
   return (
@@ -306,9 +306,9 @@ function AccountContent() {
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
           <Link
             to="/"
-            className="rounded-lg outline-none focus:ring-2 focus:ring-indigo-500"
+            className="rounded-lg outline-none focus:ring-2 focus:ring-brand-1000"
           >
-            <p className="text-xl font-bold text-indigo-600">mochi 🍡</p>
+            <p className="text-xl text-brand-800"><MochiLogo /></p>
 
             <p className="text-sm text-slate-500">
               Gestiona los enlaces de tu perfil
@@ -327,7 +327,7 @@ function AccountContent() {
                   className="h-10 w-10 rounded-full"
                 />
               ) : (
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-xl text-white">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-xl text-ink">
                   {user?.username?.charAt(0).toUpperCase()}
                 </div>
               )}
@@ -358,7 +358,7 @@ function AccountContent() {
                       className="h-10 w-10 rounded-full"
                     />
                   ) : (
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-600 text-xl text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-500 text-xl text-ink">
                       {user?.username?.charAt(0).toUpperCase()}
                     </div>
                   )}
@@ -467,7 +467,7 @@ function AccountContent() {
       </header>
       <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
         <div className="mb-8">
-          <p className="text-sm font-medium text-indigo-600">
+          <p className="text-sm font-medium text-brand-800">
             AJUSTES DE CUENTA
           </p>
 
@@ -476,8 +476,7 @@ function AccountContent() {
           </h1>
 
           <p className="mt-2 text-sm text-slate-500">
-            Actualiza la información que verán las personas que visiten tu
-            perfil.
+            Gestiona tu nombre de usuario, correo, contraseña y cuenta.
           </p>
         </div>
 
@@ -497,51 +496,17 @@ function AccountContent() {
           onSubmit={handleProfileSubmit}
           className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
         >
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            {profileForm.avatar ? (
-              <img
-                src={profileForm.avatar}
-                alt="Vista previa de avatar"
-                className="h-20 w-20 rounded-full object-cover ring-4 ring-indigo-50"
-              />
-            ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-indigo-600 text-3xl font-medium text-white ring-4 ring-indigo-50">
-                {profileForm.username?.charAt(0).toUpperCase() || "M"}
-              </div>
-            )}
+          <h2 className="text-lg font-semibold text-slate-900">Nombre de usuario</h2>
 
-            <div>
-              <h2 className="text-lg font-semibold text-slate-900">
-                Perfil público
-              </h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Es la dirección de tu página. El nombre, la foto y la biografía se editan en{" "}
+            <Link to="/dashboard" className="font-medium text-brand-800 hover:underline">
+              Encabezado
+            </Link>
+            .
+          </p>
 
-              <p className="mt-1 text-sm text-slate-500">
-                Esta información aparecerá en tu página de Mochi.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-7 grid gap-5 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="name"
-                className="mb-2 block text-sm font-medium text-slate-700"
-              >
-                Nombre visible
-              </label>
-
-              <input
-                id="name"
-                name="name"
-                type="text"
-                value={profileForm.name}
-                onChange={handleProfileChange}
-                placeholder="Nombre completo o alias"
-                required
-                className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-              />
-            </div>
-
+          <div className="mt-6">
             <div>
               <label
                 htmlFor="username"
@@ -550,7 +515,7 @@ function AccountContent() {
                 Nombre de usuario
               </label>
 
-              <div className="flex overflow-hidden rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-indigo-500">
+              <div className="flex overflow-hidden rounded-xl border border-slate-200 focus-within:ring-2 focus-within:ring-brand-1000">
                 <span className="bg-slate-50 px-3 py-2.5 text-sm text-slate-400">
                   @
                 </span>
@@ -573,46 +538,11 @@ function AccountContent() {
             </div>
           </div>
 
-          <div className="mt-5">
-            <label
-              htmlFor="bio"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              Biografía
-            </label>
-
-            <textarea
-              id="bio"
-              name="bio"
-              value={profileForm.bio}
-              onChange={handleProfileChange}
-              maxLength={160}
-              rows={4}
-              placeholder="Cuéntale algo a las personas que visiten tu perfil."
-              className="w-full resize-none rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-
-            <p className="mt-2 text-right text-xs text-slate-400">
-              {profileForm.bio.length}/160
-            </p>
-          </div>
-
-          <div className="mt-5">
-            <AvatarUploader
-              onUpload={(avatarUrl) =>
-                setProfileForm((current) => ({
-                  ...current,
-                  avatar: avatarUrl,
-                }))
-              }
-            />
-          </div>
-
           <div className="mt-7 flex justify-end border-t border-slate-100 pt-5">
             <button
               type="submit"
               disabled={saving}
-              className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 hover:cursor-pointer"
+              className="rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 hover:cursor-pointer"
             >
               {saving ? "Guardando..." : "Guardar cambios"}
             </button>
@@ -651,7 +581,7 @@ function AccountContent() {
             <button
               type="button"
               onClick={handleEmailChange}
-              className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 hover:cursor-pointer"
+              className="rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 hover:cursor-pointer"
             >
               Cambiar correo
             </button>
@@ -717,7 +647,7 @@ function AccountContent() {
             <button
               type="button"
               onClick={handlePasswordChange}
-              className="rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50 hover:cursor-pointer"
+              className="rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-50 hover:cursor-pointer"
             >
               Actualizar contraseña
             </button>

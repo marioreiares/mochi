@@ -1,5 +1,79 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Figtree", ui-sans-serif, sans-serif;
+
+  /* Verde Mochi #43e660 y su escala */
+  --color-brand-50: #effef3;
+  --color-brand-100: #d6fbe0;
+  --color-brand-200: #aff5c2;
+  --color-brand-300: #7bed9b;
+  --color-brand-400: #5aeb7d;
+  --color-brand-500: #43e660;
+  --color-brand-600: #2fc94c;
+  --color-brand-700: #25a03c;
+  --color-brand-800: #1a7a2e;
+  --color-brand-900: #0b3d1a;
+
+  /* Análogos y complementarios */
+  --color-mint: #1fd1a5;
+  --color-lime: #b6f542;
+  --color-orchid: #b843e6;
+  --color-amber: #f5b342;
+
+  /* Neutros con matiz verde */
+  --color-ink: #0b1f10;
+  --color-paper: #f6f8f5;
+
+  /* Flotado suave del mockup y de sus tarjetas (se desactiva con "reducir movimiento") */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out -3s infinite;
+  --animate-float-soft: float-soft 7s ease-in-out infinite;
+  --animate-float-soft-slow: float-soft 9s ease-in-out -3s infinite;
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0) rotate(-0.4deg); }
+    50% { transform: translateY(-10px) rotate(0.4deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+    50% { transform: translateY(-14px) rotate(0.6deg); }
+  }
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+  }
+
+  /* Tailwind v4 ya no pone la mano en los botones */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select,
+  input:is([type="checkbox"], [type="radio"], [type="file"], [type="submit"], [type="color"]):not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility bg-brand-gradient {
+  background-image: linear-gradient(135deg, #43e660 0%, #1fd1a5 100%);
+}
+
+@utility bg-brand-glow {
+  background-image: linear-gradient(135deg, #43e660 0%, #b6f542 100%);
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
 .preview-scroll::-webkit-scrollbar {
   display: none;
 }
